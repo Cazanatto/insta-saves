@@ -1,10 +1,10 @@
-# Node.js Serverless Function (Express)
+# Node.js Serverless Function (Express + TypeScript)
 
-Blank template of a Node.js application served by Express, ready to run as a Vercel Serverless Function or as a standalone HTTP server.
+Blank template of a Node.js application served by Express, written in TypeScript and ready to run as a Vercel Serverless Function or as a standalone HTTP server.
 
 ## Requirements
 
-- Node.js `>= 18` (developed on Node `23.x`)
+- Node.js `>= 18`
 - npm `>= 10`
 - Vercel CLI (installed as a dev dependency, no global install needed)
 
@@ -12,7 +12,8 @@ Blank template of a Node.js application served by Express, ready to run as a Ver
 
 ```
 api/
-  index.js      Express app, exported for serverless and started when run directly
+  index.ts      Express app, exported for serverless and started when run directly
+tsconfig.json   TypeScript configuration
 package.json    scripts, dependencies and engine constraint
 vercel.json     rewrites all routes to the api function
 .gitignore
@@ -34,7 +35,8 @@ npm run vercel:dev # vercel dev (local mode) on http://localhost:3000
 `PORT` overrides the standalone port:
 
 ```bash
-PORT=8080 npm run dev
+$env:PORT=8080; npm run dev   # PowerShell
+PORT=8080 npm run dev          # bash
 ```
 
 ## Available routes
@@ -57,7 +59,13 @@ curl http://localhost:3000/api/hello
 npm run deploy     # vercel --prod
 ```
 
-`vercel.json` rewrites `/(.*)` to `/api`, so every request is handled by the function in `api/index.js`.
+`vercel.json` rewrites `/(.*)` to `/api`, so every request is handled by the function in `api/index.ts`.
+
+## Type-checking
+
+```bash
+npm run typecheck  # tsc --noEmit
+```
 
 ## Configuration
 
@@ -69,12 +77,12 @@ Environment variables can be stored in `.env` (ignored by git) and are read by t
 
 ## Adding a route
 
-Edit `api/index.js` and register the handler before the `404` middleware:
+Edit `api/index.ts` and register the handler before the `404` middleware:
 
-```js
-app.get('/api/example', (req, res) => {
+```ts
+app.get('/api/example', (req: Request, res: Response) => {
   res.json({ ok: true });
 });
 ```
 
-The file is both the serverless entry point (`module.exports = app`) and a runnable process (`require.main === module`), so no extra wiring is needed.
+The file is both the serverless entry point (`export default app`) and a runnable process (pass `serve` as argument), so no extra wiring is needed.

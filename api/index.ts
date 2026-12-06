@@ -1,27 +1,27 @@
-const express = require('express');
+import express, { Request, Response } from 'express';
 
 const app = express();
 
 app.use(express.json());
 
-app.get('/api/hello', (req, res) => {
+app.get('/api/hello', (_req: Request, res: Response) => {
   res.json({ message: 'Hello from Express on Vercel!' });
 });
 
-app.get('/', (req, res) => {
+app.get('/', (_req: Request, res: Response) => {
   res.json({ message: "insta-saves API is running" });
 });
 
-app.use((req, res) => {
+app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: 'Not found' });
 });
 
 const port = process.env.PORT || 3000;
 
-if (require.main === module) {
+if (process.argv[2] === 'serve') {
   app.listen(port, () => {
     console.log(`Server listening on http://localhost:${port}`);
   });
 }
 
-module.exports = app;
+export default app;

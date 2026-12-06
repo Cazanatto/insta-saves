@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "Node.js serverless function project for Vercel",
-  "main": "api/index.js",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
-    "start": "node api/index.js",
-    "dev": "node api/index.js",
+      "dev": "tsx api/index.ts serve",
+      "start": "tsx api/index.ts serve",
     "vercel:dev": "vercel dev",
-    "deploy": "vercel --prod"
+      "deploy": "vercel --prod",
+      "typecheck": "tsc --noEmit"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -18,6 +18,10 @@
     "express": "4.21.2"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
     "vercel": "^68.6.0"
   }
 }
