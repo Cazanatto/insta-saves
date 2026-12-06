@@ -1,0 +1,23 @@
+{
+  "name": "insta-saves",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js serverless function project for Vercel",
+  "main": "api/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node api/index.js",
+    "vercel:dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "vercel": "^68.6.0"
+  }
+}
