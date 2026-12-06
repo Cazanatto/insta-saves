@@ -1,0 +1,11 @@
+{
+    "$schema": "https://raw.githubusercontent.com/microsoft/copilot-sdk/main/extension-manifest.schema.json",
+    "schemaVersion": 1,
+    "initialization": "module",
+    "tools": [
+        {
+            "name": "git-branch-guide",
+            "description": "Explica convenções de nomenclatura de branches Git, prefixos padrão de mercado, workflows (GitFlow, GitHub Flow, GitLab Flow, Trunk-Based) e boas práticas."
+        }
+    ]
+}
